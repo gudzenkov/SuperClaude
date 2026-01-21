@@ -205,6 +205,71 @@ def install_skill(skill_name: str, target: str, force: bool):
         sys.exit(1)
 
 
+@main.command("install-agents")
+@click.option(
+    "--target",
+    default="~/.claude/agents",
+    help="Installation directory (default: ~/.claude/agents)",
+)
+@click.option(
+    "--force",
+    is_flag=True,
+    help="Force reinstall if agents already exist",
+)
+@click.option(
+    "--list",
+    "list_only",
+    is_flag=True,
+    help="List available agents without installing",
+)
+def install_agents(target: str, force: bool, list_only: bool):
+    """
+    Install SuperClaude agents to Claude Code
+
+    Installs all domain specialist agents (@agent-security, @agent-python-expert, etc.)
+    to your ~/.claude/agents directory so Claude Code can use them.
+
+    Examples:
+        superclaude install-agents
+        superclaude install-agents --force
+        superclaude install-agents --list
+        superclaude install-agents --target /custom/path
+    """
+    from .install_agents import (
+        install_agents as do_install_agents,
+    )
+    from .install_agents import (
+        list_available_agents,
+        list_installed_agents,
+    )
+
+    # List only mode
+    if list_only:
+        available = list_available_agents()
+        installed = list_installed_agents()
+
+        click.echo("📋 Available Agents:")
+        for agent in available:
+            status = "✅ installed" if agent in installed else "⬜ not installed"
+            click.echo(f"   @agent-{agent:25} {status}")
+
+        click.echo(f"\nTotal: {len(available)} available, {len(installed)} installed")
+        return
+
+    # Install agents
+    target_path = Path(target).expanduser()
+
+    click.echo(f"📦 Installing SuperClaude agents to {target_path}...")
+    click.echo()
+
+    success, message = do_install_agents(target_path=target_path, force=force)
+
+    click.echo(message)
+
+    if not success:
+        sys.exit(1)
+
+
 @main.command()
 @click.option(
     "--verbose",
