@@ -201,6 +201,7 @@ TODO.txt
 package-lock.json
 uv.lock
 
-# Meta-learning
+# Meta-learning (session-specific, auto-generated)
 docs/memory
 docs/mistakes
+docs/sessions
