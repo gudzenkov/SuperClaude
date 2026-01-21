@@ -27,11 +27,8 @@ SuperClaude_Framework/
 │   └── research/             # Research findings
 ├── scripts/                  # Analysis tools (workflow metrics, A/B testing)
 ├── setup/                    # Setup components & utilities
-├── skills/                   # Claude Code skills
-│   └── confidence-check/     # Confidence check skill (SKILL.md, confidence.ts)
 ├── .claude/                  # Claude Code configuration
-│   ├── settings.json         # Plugin settings
-│   └── skills/               # Installed skills
+│   └── settings.json         # Plugin settings
 └── .github/                  # GitHub workflows & templates
 ```
 
@@ -50,8 +47,9 @@ SuperClaude_Framework/
 - **Purpose**: PM Agent fixtures and test automation
 
 ### Skills
-- **Confidence Check**: `.claude/skills/confidence-check/confidence.ts`
+- **Confidence Check**: `src/superclaude/skills/confidence-check/confidence.ts`
 - **Purpose**: Pre-implementation confidence assessment
+- **Install target**: `~/.claude/skills/` (runtime)
 
 ---
 
