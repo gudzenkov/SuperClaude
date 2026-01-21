@@ -136,6 +136,7 @@ site/
 .env
 .env.local
 .env.*.local
+.envrc
 .pypirc
 secrets/
 private/
