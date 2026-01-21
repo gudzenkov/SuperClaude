@@ -93,9 +93,7 @@ def _get_commands_source() -> Path:
     """
     Get source directory for commands
 
-    Commands are stored in:
-        1. package_root/commands/ (installed package)
-        2. plugins/superclaude/commands/ (source checkout)
+    Commands are stored in package_root/commands/ (src/superclaude/commands/)
 
     Returns:
         Path to commands source directory
@@ -103,23 +101,9 @@ def _get_commands_source() -> Path:
     # Get package root (superclaude/ when installed, src/superclaude/ in dev)
     package_root = Path(__file__).resolve().parent.parent
 
-    # Priority 1: Try commands/ in package (for installed package via pipx/pip)
-    # This will be site-packages/superclaude/commands/
-    package_commands_dir = package_root / "commands"
-    if package_commands_dir.exists():
-        return package_commands_dir
-
-    # Priority 2: Try plugins/superclaude/commands/ in project root (for source checkout)
-    # package_root = src/superclaude/
-    # repo_root = src/superclaude/../../ = project root
-    repo_root = package_root.parent.parent
-    plugins_commands_dir = repo_root / "plugins" / "superclaude" / "commands"
-
-    if plugins_commands_dir.exists():
-        return plugins_commands_dir
-
-    # If neither exists, return package location (will fail with clear error)
-    return package_commands_dir
+    # Commands are in package_root/commands/
+    # This will be site-packages/superclaude/commands/ or src/superclaude/commands/
+    return package_root / "commands"
 
 
 def list_available_commands() -> List[str]:

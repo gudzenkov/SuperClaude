@@ -51,13 +51,6 @@ SuperClaude Framework v4.2.0
 │       ├── doctor.py              # Health checks
 │       └── install_skill.py       # Skill installation
 │
-├── Plugin Source (plugins/superclaude/)  # v5.0 - NOT ACTIVE YET
-│   ├── agents/                    # Agent definitions
-│   ├── commands/                  # Command definitions
-│   ├── hooks/                     # Hook configurations
-│   ├── scripts/                   # Shell scripts
-│   └── skills/                    # Skill implementations
-│
 ├── Tests (tests/)
 │   ├── unit/                      # Component unit tests
 │   └── integration/               # Plugin integration tests

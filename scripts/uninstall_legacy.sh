@@ -21,9 +21,6 @@ fi
 
 # List of SuperClaude-related files/directories to remove
 SUPERCLAUDE_ITEMS=(
-    # SuperClaude plugin (if exists)
-    "plugins/superclaude@superclaude"
-
     # Legacy SuperClaude configs (if any)
     "superclaude.json"
     "superclaude_config.json"

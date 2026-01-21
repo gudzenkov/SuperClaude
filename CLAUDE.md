@@ -72,10 +72,6 @@ superclaude mcp --list                       # List available servers
 superclaude mcp --servers airis-mcp-gateway  # Install AIRIS Gateway (recommended)
 superclaude mcp --servers tavily context7    # Install individual servers
 
-# Plugin Packaging
-make build-plugin            # Build plugin artefacts into dist/
-make sync-plugin-repo        # Sync artefacts into ../SuperClaude_Plugin
-
 # Maintenance
 make clean            # Remove build artifacts
 ```
@@ -266,11 +262,6 @@ make test
 # Verify installation
 make verify
 ```
-
-### Plugin System (v5.0 - Not Yet Available)
-
-The TypeScript plugin system (`.claude-plugin/`, marketplace) is planned for v5.0.
-See `docs/plugin-reorg.md` for details.
 
 ## 📊 Package Information
 

@@ -132,9 +132,7 @@ Each includes:
 
 ## 🎯 Package Distribution
 
-All resources are included in both:
-- `plugins/superclaude/` - Source repository structure
-- `src/superclaude/` - Installed package structure
+All resources are located in `src/superclaude/` and installed to site-packages.
 
 ### Directory Structure
 ```

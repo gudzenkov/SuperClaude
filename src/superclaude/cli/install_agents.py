@@ -98,9 +98,7 @@ def _get_agents_source() -> Path:
     """
     Get source directory for agents
 
-    Agents are stored in:
-        1. package_root/agents/ (installed package)
-        2. plugins/superclaude/agents/ (source checkout)
+    Agents are stored in package_root/agents/ (src/superclaude/agents/)
 
     Returns:
         Path to agents source directory
@@ -108,23 +106,9 @@ def _get_agents_source() -> Path:
     # Get package root (superclaude/ when installed, src/superclaude/ in dev)
     package_root = Path(__file__).resolve().parent.parent
 
-    # Priority 1: Try agents/ in package (for installed package via pipx/pip)
-    # This will be site-packages/superclaude/agents/
-    package_agents_dir = package_root / "agents"
-    if package_agents_dir.exists():
-        return package_agents_dir
-
-    # Priority 2: Try plugins/superclaude/agents/ in project root (for source checkout)
-    # package_root = src/superclaude/
-    # repo_root = src/superclaude/../../ = project root
-    repo_root = package_root.parent.parent
-    plugins_agents_dir = repo_root / "plugins" / "superclaude" / "agents"
-
-    if plugins_agents_dir.exists():
-        return plugins_agents_dir
-
-    # If neither exists, return package location (will fail with clear error)
-    return package_agents_dir
+    # Agents are in package_root/agents/
+    # This will be site-packages/superclaude/agents/ or src/superclaude/agents/
+    return package_root / "agents"
 
 
 def list_available_agents() -> List[str]:

@@ -96,11 +96,6 @@ src/superclaude/commands/
 └── agent.md           # /sc:agent - Custom agents
 ```
 
-### Duplicate Copies (same files)
-```
-plugins/superclaude/commands/  # Copy for plugin distribution
-```
-
 ### PM Agent Core (Python implementation)
 ```
 src/superclaude/pm_agent/
