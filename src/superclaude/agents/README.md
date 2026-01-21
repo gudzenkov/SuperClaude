@@ -1,20 +1,29 @@
 # SuperClaude Agents
 
-This directory contains agent definition files for specialized AI agents.
+This directory contains agent definition files for specialized AI personas.
 
 ## Available Agents
 
+- **pm-agent.md** - Project management with confidence-first approach
 - **deep-research.md** - Autonomous web research agent
-- **repo-index.md** - Repository indexing agent
-- **self-review.md** - Code review and quality check agent
+- **system-architect.md** - System design and architecture
+- **security-engineer.md** - Security analysis and hardening
+- **python-expert.md** - Python development specialist
+- And 15+ more...
 
-## Important
+## Installation
 
-These agents are copies from `plugins/superclaude/agents/` for package distribution.
+```bash
+superclaude install-agents        # Install all agents
+superclaude install-agents --force  # Reinstall/update all agents
+```
 
-When updating agents:
-1. Edit files in `plugins/superclaude/agents/`
-2. Copy changes to `src/superclaude/agents/`
-3. Both locations must stay in sync
+Agents are installed to `~/.claude/agents/` and available as `@agent-*` in Claude Code.
 
-In v5.0, the plugin system will use `plugins/` directly.
+## Development
+
+This is the **canonical source** for all agents. When updating:
+
+1. Edit files directly in this directory
+2. Run `superclaude install-agents --force` to update your local installation
+3. Commit changes to the repository

@@ -1,19 +1,14 @@
 # SuperClaude Scripts
 
-This directory contains utility scripts.
+This directory contains utility scripts for the SuperClaude framework.
 
 ## Files
 
-- **clean_command_names.py** - Command name cleaning utility
-- **session-init.sh** - Session initialization script
+- **clean_command_names.py** - Command name cleaning and normalization utility
 
-## Important
+## Development
 
-These scripts are copies from `plugins/superclaude/scripts/` for package distribution.
+This is the **canonical source** for utility scripts. When updating:
 
-When updating scripts:
-1. Edit files in `plugins/superclaude/scripts/`
-2. Copy changes to `src/superclaude/scripts/`
-3. Both locations must stay in sync
-
-In v5.0, the plugin system will use `plugins/` directly.
+1. Edit files directly in this directory
+2. Commit changes to the repository

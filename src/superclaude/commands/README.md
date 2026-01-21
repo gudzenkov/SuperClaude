@@ -4,19 +4,27 @@ This directory contains slash commands that are installed to `~/.claude/commands
 
 ## Available Commands
 
-- **agent.md** - Specialized AI agents
-- **index-repo.md** - Repository indexing for context optimization
-- **recommend.md** - Command recommendations
+- **pm.md** - Project management with confidence checking
 - **research.md** - Deep web research with parallel search
-- **sc.md** - Show all available SuperClaude commands
+- **index-repo.md** - Repository indexing for context optimization
+- **analyze.md** - Code analysis and quality assessment
+- **implement.md** - Feature implementation with validation
+- **test.md** - Test execution and coverage analysis
+- And 25+ more...
 
-## Important
+## Installation
 
-These commands are copies from `plugins/superclaude/commands/` for package distribution.
+```bash
+superclaude install        # Install all commands
+superclaude install --force  # Reinstall/update all commands
+```
 
-When updating commands:
-1. Edit files in `plugins/superclaude/commands/`
-2. Copy changes to `src/superclaude/commands/`
-3. Both locations must stay in sync
+Commands are installed to `~/.claude/commands/sc/` and available as `/sc:*` in Claude Code.
 
-In v5.0, the plugin system will use `plugins/` directly.
+## Development
+
+This is the **canonical source** for all commands. When updating:
+
+1. Edit files directly in this directory
+2. Run `superclaude install --force` to update your local installation
+3. Commit changes to the repository

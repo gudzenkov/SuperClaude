@@ -1,18 +1,14 @@
 # SuperClaude Hooks
 
-This directory contains hook configuration files.
+This directory contains hook configuration files for event-driven automation.
 
 ## Files
 
-- **hooks.json** - Hook definitions for event-driven automation
+- **hooks.json** - Hook definitions for Claude Code event automation
 
-## Important
+## Development
 
-These hooks are copies from `plugins/superclaude/hooks/` for package distribution.
+This is the **canonical source** for hook configurations. When updating:
 
-When updating hooks:
-1. Edit files in `plugins/superclaude/hooks/`
-2. Copy changes to `src/superclaude/hooks/`
-3. Both locations must stay in sync
-
-In v5.0, the plugin system will use `plugins/` directly.
+1. Edit files directly in this directory
+2. Commit changes to the repository
