@@ -102,6 +102,7 @@ poetry.lock
 .claude/history/
 .claude/cache/
 .claude/*.lock
+settings.local.json
 
 # SuperClaude specific
 .serena/
